@@ -3,237 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uganda Mobile Money Fee & Tax Calculator (MTN MoMo & Airtel Money)</title>
-  <meta name="description" content="Free Uganda Mobile Money charges calculator. Instantly check MTN MoMo and Airtel Money withdrawal fees, sending charges, bank transfer fees, and 0.5% government tax." />
-  <meta name="keywords" content="MTN MoMo charges Uganda, Airtel Money withdrawal fees Uganda, Mobile Money tax calculator Uganda, MTN withdrawal tariff" />
+  <title>Uganda Mobile Money Fee & Tax Calculator (MTN & Airtel)</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --mtn-bg: #ffcc00;
-      --mtn-text: #0f172a;
-      --airtel-bg: #e11d48;
-      --airtel-text: #ffffff;
-      --green: #16a34a;
-      --blue: #2563eb;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
-    .container { max-width: 600px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 16px; }
-    header h1 { font-size: 1.45rem; margin: 0 0 6px; color: var(--text); }
-    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-    .ad-slot { background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 8px; padding: 14px; text-align: center; color: #64748b; font-size: 0.8rem; margin: 14px 0; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); margin-bottom: 18px; }
-    .network-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .net-btn { padding: 12px; border-radius: 10px; border: 2px solid var(--border); background: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: 0.15s; }
-    .net-btn.active-mtn { background: var(--mtn-bg); color: var(--mtn-text); border-color: #eab308; }
-    .net-btn.active-airtel { background: var(--airtel-bg); color: var(--airtel-text); border-color: #be123c; }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
-    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: var(--text); font-size: 1rem; }
-    input:focus, select:focus { outline: 2px solid var(--blue); border-color: transparent; }
-    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .pill { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--muted); }
-    .pill:hover { background: #e2e8f0; color: var(--text); }
-    .result-box { margin-top: 18px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .result-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
-    .result-row:last-child { border-bottom: none; }
-    .result-row.total { font-weight: 800; font-size: 1.12rem; color: var(--green); padding-top: 10px; }
-    .result-row.cash-in-hand { font-weight: 700; font-size: 0.95rem; color: var(--blue); }
-    .promo-box { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 0.86rem; color: #1e3a8a; }
-    .promo-box a { display: inline-block; margin-top: 5px; color: #1d4ed8; font-weight: 800; text-decoration: underline; }
-    h2 { font-size: 1.1rem; margin: 0 0 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f1f5f9; font-weight: 700; }
-    .faq-item { margin-bottom: 12px; }
-    .faq-item strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
-    .faq-item p { margin: 0; font-size: 0.86rem; color: var(--muted); }
-    footer { text-align: center; margin-top: 16px; color: #64748b; font-size: 0.78rem; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+    header { background: #1e293b; padding: 16px; text-align: center; border-bottom: 1px solid #334155; }
+    header h1 { margin: 0; font-size: 1.25rem; color: #facc15; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
+    .container { max-width: 520px; margin: auto; padding: 16px; display: grid; gap: 14px; }
+    .ad-slot { background: #1e293b; border: 1px dashed #475569; border-radius: 10px; padding: 8px; display: flex; justify-content: center; align-items: center; min-height: 60px; overflow: hidden; }
+    .card { background: #1e293b; border-radius: 12px; padding: 16px; border: 1px solid #334155; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-weight: bold; cursor: pointer; }
+    .tab.active-mtn { background: #facc15; color: #0f172a; border-color: #facc15; }
+    .tab.active-airtel { background: #ef4444; color: #ffffff; border-color: #ef4444; }
+    select, input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; margin-bottom: 14px; }
+    .result-box { background: #0f172a; border-radius: 10px; padding: 14px; border: 1px solid #334155; display: grid; gap: 8px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.92rem; color: #cbd5e1; }
+    .row.total { border-top: 1px solid #334155; padding-top: 10px; margin-top: 4px; font-size: 1.05rem; font-weight: bold; color: #facc15; }
+    .share-btn { width: 100%; background: #16a34a; color: white; font-weight: bold; border: none; padding: 12px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; margin-top: 10px; }
+    .share-btn:hover { background: #15803d; }
+    footer { text-align: center; font-size: 0.8rem; color: #64748b; padding: 10px 16px 24px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Uganda Mobile Money Fee & Tax Calculator</h1>
-      <p>Instant MTN MoMo & Airtel Money Charges + 0.5% Excise Duty</p>
-    </header>
 
-    <!-- TOP AD BANNER SLOT -->
-    <div class="ad-slot">Ad Banner Slot (Paste Adsterra / AdSense Code Here)</div>
+<header>
+  <h1>🇺🇬 Uganda Mobile Money Calculator</h1>
+  <p>Instant MTN MoMo & Airtel Money Charges + 0.5% Excise Tax</p>
+</header>
 
-    <div class="card">
-      <div class="network-toggle">
-        <button type="button" id="btnMtn" class="net-btn active-mtn" onclick="setNetwork('mtn')">MTN MoMo</button>
-        <button type="button" id="btnAirtel" class="net-btn" onclick="setNetwork('airtel')">Airtel Money</button>
-      </div>
+<div class="container">
+  <!-- Live Adsterra 320x50 Banner -->
+  <div class="ad-slot" id="adTop">
+    <script>
+      atOptions = {
+        'key' : '4848dfcf122c82756ed8740adf1cae89',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+      const adScript = document.createElement('script');
+      adScript.setAttribute('data-cfasync', 'false');
+      adScript.src = atob('aHR0cHM6Ly9iYXV2YWwub3JnLzQ4NDhkZmNmMTIyYzgyNzU2ZWQ4NzQwYWRmMWNhZTg5L2ludm9rZS5qcw==');
+      document.getElementById('adTop').appendChild(adScript);
+    </script>
+  </div>
 
-      <div class="form-group">
-        <label for="txType">Transaction Type</label>
-        <select id="txType" onchange="calculate()">
-          <option value="withdraw">Agent Cash Withdrawal</option>
-          <option value="send_same">Send Money (Same Network)</option>
-          <option value="send_other">Send Money (Cross-Network)</option>
-          <option value="bank">Transfer to Bank Account</option>
-          <option value="atm">ATM Cash Withdrawal (Cardless)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="amount">Amount in UGX (500 – 5,000,000)</label>
-        <input type="number" id="amount" value="100000" min="500" max="5000000" oninput="calculate()" />
-        <div class="quick-pills">
-          <button type="button" class="pill" onclick="setAmt(20000)">20k</button>
-          <button type="button" class="pill" onclick="setAmt(50000)">50k</button>
-          <button type="button" class="pill" onclick="setAmt(100000)">100k</button>
-          <button type="button" class="pill" onclick="setAmt(250000)">250k</button>
-          <button type="button" class="pill" onclick="setAmt(500000)">500k</button>
-          <button type="button" class="pill" onclick="setAmt(1000000)">1M</button>
-        </div>
-      </div>
-
-      <div class="result-box">
-        <div class="result-row"><span>Amount Entered:</span><strong id="outAmt">UGX 100,000</strong></div>
-        <div class="result-row"><span>Telecom Service Fee:</span><strong id="outFee">UGX 1,925</strong></div>
-        <div class="result-row"><span>Gov't Withdrawal Tax (0.5%):</span><strong id="outTax">UGX 500</strong></div>
-        <div class="result-row total"><span>Total Needed in Wallet:</span><span id="outTotal">UGX 102,425</span></div>
-        <div class="result-row cash-in-hand"><span>If Deducted From Amount, You Get:</span><span id="outNetCash">UGX 97,575</span></div>
-      </div>
-
-      <!-- AFFILIATE / REFERRAL LINK SLOT -->
-      <div class="promo-box">
-        <strong>Save on Money Transfers:</strong> Sending money abroad or paying online? Compare zero-fee digital wallets.
-        <br />
-        <a href="#YOUR-AFFILIATE-LINK" target="_blank" rel="noopener">Open a Free Digital Account &rarr;</a>
-      </div>
-    </div>
-<!-- MIDDLE AD BANNER SLOT -->
-    <div class="ad-slot">In-Content Ad Slot (Native / 300x250 Banner)</div>
-
-    <div class="card">
-      <h2>Quick Withdrawal Tariff Guide (MTN vs Airtel)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Amount Band (UGX)</th>
-            <th>MTN Fee</th>
-            <th>Airtel Fee</th>
-            <th>0.5% Tax</th>
-          </tr>
-        </thead>
-        <tbody id="tariffTableBody"></tbody>
-      </table>
+  <!-- Calculator Card -->
+  <div class="card">
+    <label>1. Choose Network</label>
+    <div class="tabs">
+      <button class="tab active-mtn" id="btnMtn" onclick="setNetwork('MTN')">MTN MoMo</button>
+      <button class="tab" id="btnAirtel" onclick="setNetwork('Airtel')">Airtel Money</button>
     </div>
 
-    <div class="card">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <strong>How is Mobile Money tax calculated in Uganda?</strong>
-        <p>The Uganda Revenue Authority (URA) charges a 0.5% excise duty strictly on cash withdrawals (at agents or ATMs). Person-to-person transfers do not attract the 0.5% withdrawal tax.</p>
-      </div>
-      <div class="faq-item">
-        <strong>Is ATM withdrawal cheaper than an agent?</strong>
-        <p>For larger amounts (such as UGX 500,000 and above), cardless ATM withdrawal fees are often slightly lower than agent cash-out fees, though the 0.5% government tax still applies.</p>
-      </div>
+    <label for="txType">2. Transaction Type</label>
+    <select id="txType" onchange="calculate()">
+      <option value="withdraw">Cash Withdrawal (Agent / ATM)</option>
+      <option value="same">Send Money (Same Network)</option>
+      <option value="other">Send Money (To Other Network)</option>
+    </select>
+
+    <label for="amount">3. Amount in UGX</label>
+    <input type="number" id="amount" placeholder="e.g. 50000" oninput="calculate()" />
+
+    <div class="result-box">
+      <div class="row"><span>Amount Entered:</span><strong id="resAmount">0 UGX</strong></div>
+      <div class="row"><span>Network Tariff Fee:</span><strong id="resFee">0 UGX</strong></div>
+      <div class="row"><span>Govt Excise Duty (0.5% on Withdraw):</span><strong id="resTax">0 UGX</strong></div>
+      <div class="row total"><span>Total Fee + Tax:</span><span id="resTotalCharge">0 UGX</span></div>
+      <div class="row total" style="color:#38bdf8;"><span>Total Needed on Account:</span><span id="resGrandTotal">0 UGX</span></div>
     </div>
 
-    <footer>
-      Disclaimer: Tariffs are indicative based on standard Uganda Mobile Money schedules. Always verify the exact fee displayed on your phone prompt before entering your PIN.
-    </footer>
-  </div><script>
-    let currentNetwork = 'mtn';
+    <button class="share-btn" onclick="shareWhatsApp()">📲 Share Calculator on WhatsApp</button>
+  </div>
+</div>
 
-    const tariffBands = [
-      { min: 500,     max: 2500,    mtnW: 330,   airW: 330,   mtnS: 100,  airS: 100,  other: 100,  bank: 1500, atm: 330 },
-      { min: 2501,    max: 5000,    mtnW: 440,   airW: 440,   mtnS: 100,  airS: 100,  other: 500,  bank: 1500, atm: 440 },
-      { min: 5001,    max: 15000,   mtnW: 700,   airW: 880,   mtnS: 500,  airS: 500,  other: 500,  bank: 1500, atm: 700 },
-      { min: 15001,   max: 30000,   mtnW: 880,   airW: 1320,  mtnS: 500,  airS: 500,  other: 500,  bank: 1500, atm: 880 },
-      { min: 30001,   max: 45000,   mtnW: 1210,  airW: 1760,  mtnS: 500,  airS: 500,  other: 500,  bank: 1500, atm: 1210 },
-      { min: 45001,   max: 60000,   mtnW: 1500,  airW: 2200,  mtnS: 500,  airS: 500,  other: 500,  bank: 1500, atm: 1500 },
-      { min: 60001,   max: 125000,  mtnW: 1925,  airW: 3300,  mtnS: 1000, airS: 1000, other: 1000, bank: 1500, atm: 1925 },
-      { min: 125001,  max: 250000,  mtnW: 3575,  airW: 4400,  mtnS: 1000, airS: 1000, other: 1000, bank: 2250, atm: 3500 },
-      { min: 250001,  max: 500000,  mtnW: 7000,  airW: 7700,  mtnS: 1000, airS: 1000, other: 1000, bank: 4100, atm: 6650 },
-      { min: 500001,  max: 1000000, mtnW: 12500, airW: 12100, mtnS: 1500, airS: 1500, other: 1500, bank: 6150, atm: 11000 },
-      { min: 1000001, max: 2000000, mtnW: 15000, airW: 16500, mtnS: 2000, airS: 2000, other: 2000, bank: 9250, atm: 14000 },
-      { min: 2000001, max: 4000000, mtnW: 18000, airW: 17600, mtnS: 2000, airS: 2000, other: 2000, bank: 11300, atm: 16500 },
-      { min: 4000001, max: 5000000, mtnW: 20000, airW: 18000, mtnS: 2000, airS: 2000, other: 2000, bank: 11300, atm: 18000 }
-    ];
+<footer>
+  Estimates based on standard Uganda Mobile Money tariff tiers & 0.5% withdrawal excise duty.
+</footer>
 
-    function fmt(num) {
-      return 'UGX ' + Math.round(num).toLocaleString('en-US');
-    }
+<script>
+  let network = 'MTN';
 
-    function setNetwork(net) {
-      currentNetwork = net;
-      document.getElementById('btnMtn').className = 'net-btn' + (net === 'mtn' ? ' active-mtn' : '');
-      document.getElementById('btnAirtel').className = 'net-btn' + (net === 'airtel' ? ' active-airtel' : '');
-      calculate();
-    }
-
-    function setAmt(val) {
-      document.getElementById('amount').value = val;
-      calculate();
-    }
-
-    function calculate() {
-      const type = document.getElementById('txType').value;
-      const amt = parseFloat(document.getElementById('amount').value) || 0;
-
-      if (amt < 500 || amt > 5000000) {
-        document.getElementById('outAmt').textContent = fmt(amt);
-        document.getElementById('outFee').textContent = 'Enter 500 – 5,000,000';
-        document.getElementById('outTax').textContent = 'UGX 0';
-        document.getElementById('outTotal').textContent = fmt(amt);
-        document.getElementById('outNetCash').textContent = fmt(amt);
-        return;
-      }
-
-      const band = tariffBands.find(b => amt >= b.min && amt <= b.max);
-      let fee = 0;
-      let tax = 0;
-
-      if (type === 'withdraw') {
-        fee = currentNetwork === 'mtn' ? band.mtnW : band.airW;
-        tax = Math.round(amt * 0.005);
-      } else if (type === 'atm') {
-        fee = band.atm;
-        tax = Math.round(amt * 0.005);
-      } else if (type === 'send_same') {
-        fee = currentNetwork === 'mtn' ? band.mtnS : band.airS;
-      } else if (type === 'send_other') {
-        fee = band.other;
-      } else if (type === 'bank') {
-        fee = band.bank;
-      }
-
-      const totalCost = amt + fee + tax;
-      const netCash = Math.max(0, amt - fee - tax);
-
-      document.getElementById('outAmt').textContent = fmt(amt);
-      document.getElementById('outFee').textContent = fmt(fee);
-      document.getElementById('outTax').textContent = fmt(tax);
-      document.getElementById('outTotal').textContent = fmt(totalCost);
-      document.getElementById('outNetCash').textContent = fmt(netCash);
-    }
-
-    const tbody = document.getElementById('tariffTableBody');
-    tariffBands.forEach(b => {
-      const tr = document.createElement('tr');
-      const midTax = Math.round(b.max * 0.005);
-      tr.innerHTML = `
-        <td>${b.min.toLocaleString()} – ${b.max.toLocaleString()}</td>
-        <td>${b.mtnW.toLocaleString()}</td>
-        <td>${b.airW.toLocaleString()}</td>
-        <td>Up to ${midTax.toLocaleString()}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
+  function setNetwork(net) {
+    network = net;
+    document.getElementById('btnMtn').className = net === 'MTN' ? 'tab active-mtn' : 'tab';
+    document.getElementById('btnAirtel').className = net === 'Airtel' ? 'tab active-airtel' : 'tab';
     calculate();
-  </script>
+  }
+
+  function getTariff(amount, type) {
+    if (amount < 500) return 0;
+
+    if (type === 'withdraw') {
+      if (amount <= 2500) return 330;
+      if (amount <= 5000) return 440;
+      if (amount <= 15000) return 700;
+      if (amount <= 30000) return 880;
+      if (amount <= 45000) return 1210;
+      if (amount <= 60000) return 1500;
+      if (amount <= 125000) return 1925;
+      if (amount <= 250000) return 3575;
+      if (amount <= 500000) return 7000;
+      if (amount <= 1000000) return 12500;
+      if (amount <= 2000000) return 20000;
+      if (amount <= 4000000) return 35000;
+      return 50000;
+    }
+
+    if (type === 'same') {
+      if (amount <= 2500) return 100;
+      if (amount <= 5000) return 150;
+      if (amount <= 15000) return 500;
+      if (amount <= 30000) return 600;
+      if (amount <= 45000) return 700;
+      if (amount <= 60000) return 800;
+      if (amount <= 125000) return 1000;
+      if (amount <= 250000) return 1100;
+      if (amount <= 500000) return 1300;
+      if (amount <= 1000000) return 1500;
+      return 2000;
+    }
+
+    // Send to other network
+    if (amount <= 2500) return 300;
+    if (amount <= 5000) return 450;
+    if (amount <= 15000) return 850;
+    if (amount <= 30000) return 1000;
+    if (amount <= 45000) return 1200;
+    if (amount <= 60000) return 1500;
+    if (amount <= 125000) return 2100;
+    if (amount <= 250000) return 3500;
+    if (amount <= 500000) return 6500;
+    if (amount <= 1000000) return 11000;
+    return 18000;
+  }
+
+  function calculate() {
+    const amount = parseFloat(document.getElementById('amount').value) || 0;
+    const type = document.getElementById('txType').value;
+    const fee = getTariff(amount, type);
+    const tax = type === 'withdraw' ? Math.round(amount * 0.005) : 0;
+    const totalCharge = fee + tax;
+    const grandTotal = amount + totalCharge;
+
+    document.getElementById('resAmount').textContent = amount.toLocaleString() + ' UGX';
+    document.getElementById('resFee').textContent = fee.toLocaleString() + ' UGX';
+    document.getElementById('resTax').textContent = tax.toLocaleString() + ' UGX';
+    document.getElementById('resTotalCharge').textContent = totalCharge.toLocaleString() + ' UGX';
+    document.getElementById('resGrandTotal').textContent = grandTotal.toLocaleString() + ' UGX';
+  }
+
+  function shareWhatsApp() {
+    const url = window.location.href;
+    const msg = encodeURIComponent("Check exact MTN MoMo & Airtel Money charges + 0.5% tax before sending or withdrawing in Uganda: " + url);
+    window.open("https://wa.me" + msg, "_blank");
+  }
+</script>
 </body>
 </html>
+
