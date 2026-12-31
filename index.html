@@ -1,206 +1,181 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uganda Mobile Money Fee & Tax Calculator (MTN MoMo & Airtel Money)</title>
-  <meta name="description" content="Free Uganda Mobile Money charges calculator. Instantly check MTN MoMo and Airtel Money withdrawal fees, sending charges, bank transfer fees, and 0.5% government tax." />
-  <meta name="keywords" content="MTN MoMo charges Uganda, Airtel Money withdrawal fees Uganda, Mobile Money tax calculator Uganda, MTN withdrawal tariff" />
+  <title>Uganda Mobile Money Calculator - MTN MoMo & Airtel Money Fees</title>
+  <meta name="description" content="Calculate exact MTN MoMo and Airtel Money withdrawal charges, sending fees, and 0.5% government excise tax in Uganda." />
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --mtn-bg: #ffcc00;
-      --mtn-text: #0f172a;
-      --airtel-bg: #e11d48;
-      --airtel-text: #ffffff;
-      --green: #22c55e;
-      --blue: #38bdf8;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
-    .container { max-width: 560px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 14px; }
-    header h1 { font-size: 1.4rem; margin: 0 0 6px; color: var(--mtn-bg); }
-    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .ad-slot {
-      min-height: 60px;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background-color: #0b0f19;
+      color: #f8fafc;
+      padding: 16px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      background: #162032;
-      border: 1px solid var(--border);
+    }
+    .container { width: 100%; max-width: 480px; }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { font-size: 1.35rem; margin: 0 0 6px; color: #eab308; font-weight: 800; }
+    header p { margin: 0; font-size: 0.88rem; color: #94a3b8; }
+    .ad-box {
+      width: 100%;
+      min-height: 60px;
+      background-color: #111827;
+      border: 1px solid #1f2937;
       border-radius: 10px;
-      padding: 6px;
-      margin: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
       overflow: hidden;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background-color: #111827;
+      border: 1px solid #1f2937;
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 16px;
     }
-    .network-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px; }
+    .network-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .net-btn {
       padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--muted);
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background-color: #1f2937;
+      color: #9ca3af;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
-    .net-btn.active-mtn { background: var(--mtn-bg); color: var(--mtn-text); border-color: var(--mtn-bg); }
-    .net-btn.active-airtel { background: var(--airtel-bg); color: var(--airtel-text); border-color: var(--airtel-bg); }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
-    input, select {
+    .net-btn.mtn-active { background-color: #ca8a04; color: #ffffff; border-color: #eab308; }
+    .net-btn.airtel-active { background-color: #e11d48; color: #ffffff; border-color: #f43f5e; }
+    .field { margin-bottom: 16px; }
+    select, input {
       width: 100%;
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 1rem;
+      border: 1px solid #374151;
+      background-color: #1f2937;
+      color: #ffffff;
+      font-size: 0.98rem;
     }
-    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .pill {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
+    select:focus, input:focus {
+      outline: none;
+      border-color: #eab308;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
     }
-    .pill:hover { border-color: var(--mtn-bg); color: var(--text); }
-    .result-box {
-      margin-top: 16px;
-      background: #0f172a;
-      border: 1px solid var(--border);
+    .summary {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
       border-radius: 10px;
       padding: 14px;
+      margin-bottom: 16px;
     }
-    .result-row {
+    .row {
       display: flex;
       justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px solid #1e293b;
-      font-size: 0.92rem;
+      padding: 6px 0;
+      font-size: 0.9rem;
+      color: #94a3b8;
     }
-    .result-row:last-child { border-bottom: none; }
-    .result-row.total { font-weight: 800; font-size: 1.05rem; color: var(--mtn-bg); padding-top: 10px; }
-    .result-row.needed { font-weight: 800; font-size: 1.05rem; color: var(--blue); }
-    .share-btn {
+    .row strong { color: #f8fafc; }
+    .row.highlight-gold {
+      border-top: 1px solid #1e293b;
+      margin-top: 6px;
+      padding-top: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #eab308;
+    }
+    .row.highlight-gold span:last-child { color: #eab308; }
+    .row.highlight-blue {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #38bdf8;
+    }
+    .row.highlight-blue span:last-child { color: #38bdf8; }
+    .wa-btn {
       width: 100%;
-      margin-top: 14px;
-      padding: 12px;
+      padding: 13px;
       border: none;
-      border-radius: 10px;
-      background: #16a34a;
-      color: #fff;
+      border-radius: 8px;
+      background-color: #16a34a;
+      color: #ffffff;
       font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
     }
-    h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--mtn-bg); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    th, td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-weight: 700; }
-    footer { text-align: center; margin-top: 14px; color: var(--muted); font-size: 0.78rem; }
+    footer { text-align: center; margin-top: 16px; font-size: 0.78rem; color: #64748b; }
   </style>
 </head>
-  <body>
+<body>
   <div class="container">
     <header>
-      <h1>Uganda Mobile Money Calculator</h1>
+      <h1>🇺🇬 Uganda Mobile Money Calculator</h1>
       <p>Instant MTN MoMo & Airtel Money Charges + 0.5% Excise Tax</p>
     </header>
 
-    <!-- YOUR ADSTERRA 320x50 BANNER -->
-    <div class="ad-slot">
-      <script>
-        atOptions = {
-          'key' : '4848dfcf122c82756ed8740adf1cae89',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bauval.org"></script>
-    </div>
+    <div class="ad-box" id="adContainer"></div>
 
     <div class="card">
       <label>1. Choose Network</label>
-      <div class="network-toggle">
-        <button type="button" id="btnMtn" class="net-btn active-mtn" onclick="setNetwork('mtn')">MTN MoMo</button>
-        <button type="button" id="btnAirtel" class="net-btn" onclick="setNetwork('airtel')">Airtel Money</button>
+      <div class="network-grid">
+        <button type="button" id="mtnBtn" class="net-btn mtn-active" onclick="selectNet('mtn')">MTN MoMo</button>
+        <button type="button" id="airtelBtn" class="net-btn" onclick="selectNet('airtel')">Airtel Money</button>
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="txType">2. Transaction Type</label>
-        <select id="txType" onchange="calculate()">
+        <select id="txType" onchange="runCalc()">
           <option value="withdraw">Cash Withdrawal (Agent / ATM)</option>
           <option value="send_same">Send Money (Same Network)</option>
-          <option value="send_other">Send Money (Cross-Network)</option>
-          <option value="bank">Transfer to Bank Account</option>
+          <option value="send_other">Send Money (Other Network)</option>
+          <option value="bank">Send to Bank</option>
         </select>
       </div>
 
-      <div class="form-group">
-        <label for="amount">3. Amount in UGX</label>
-        <input type="number" id="amount" placeholder="e.g. 50000" min="500" max="5000000" oninput="calculate()" />
-        <div class="quick-pills">
-          <button type="button" class="pill" onclick="setAmt(20000)">20k</button>
-          <button type="button" class="pill" onclick="setAmt(50000)">50k</button>
-          <button type="button" class="pill" onclick="setAmt(100000)">100k</button>
-          <button type="button" class="pill" onclick="setAmt(250000)">250k</button>
-          <button type="button" class="pill" onclick="setAmt(500000)">500k</button>
-          <button type="button" class="pill" onclick="setAmt(1000000)">1M</button>
-        </div>
+      <div class="field">
+        <label for="amountInput">3. Amount in UGX</label>
+        <input type="number" id="amountInput" placeholder="e.g. 50000" min="500" max="5000000" oninput="runCalc()" />
       </div>
 
-      <div class="result-box">
-        <div class="result-row"><span>Amount Entered:</span><strong id="outAmt">0 UGX</strong></div>
-        <div class="result-row"><span>Network Tariff Fee:</span><strong id="outFee">0 UGX</strong></div>
-        <div class="result-row"><span>Govt Excise Duty (0.5% on Withdraw):</span><strong id="outTax">0 UGX</strong></div>
-        <div class="result-row total"><span>Total Fee + Tax:</span><span id="outFeeTax">0 UGX</span></div>
-        <div class="result-row needed"><span>Total Needed on Account:</span><span id="outTotal">0 UGX</span></div>
+      <div class="summary">
+        <div class="row"><span>Amount Entered:</span><strong id="valAmt">0 UGX</strong></div>
+        <div class="row"><span>Network Tariff Fee:</span><strong id="valFee">0 UGX</strong></div>
+        <div class="row"><span>Govt Excise Duty (0.5% on Withdraw):</span><strong id="valTax">0 UGX</strong></div>
+        <div class="row highlight-gold"><span>Total Fee + Tax:</span><span id="valFeeTax">0 UGX</span></div>
+        <div class="row highlight-blue"><span>Total Needed on Account:</span><span id="valTotal">0 UGX</span></div>
       </div>
 
-      <button type="button" class="share-btn" onclick="shareWhatsApp()">Share Calculator on WhatsApp</button>
-    </div>
-     <div class="card">
-      <h2>MTN vs Airtel Withdrawal Tariff Guide</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Amount Band (UGX)</th>
-            <th>MTN Fee</th>
-            <th>Airtel Fee</th>
-            <th>0.5% Tax</th>
-          </tr>
-        </thead>
-        <tbody id="tariffTableBody"></tbody>
-      </table>
+      <button type="button" class="wa-btn" onclick="shareApp()">📲 Share Calculator on WhatsApp</button>
     </div>
 
     <footer>
       Estimates based on standard Uganda Mobile Money tariff tiers & 0.5% withdrawal excise duty.
     </footer>
   </div>
-<script>
-    let currentNetwork = 'mtn';
 
-    const tariffBands = [
+  <script>
+    window.atOptions = {
+      'key': '4848dfcf122c82756ed8740adf1cae89',
+      'format': 'iframe',
+      'height': 50,
+      'width': 320,
+      'params': {}
+    };
+    (function() {
+      var s = document.createElement('script');
+      s.type = 'text/javascript';
+      s.async = true;
+      s.setAttribute('data-cfasync', 'false');
+      s.src = 'https://' + 'bauval.org' + '/22/' + '4848dfcf122c82756ed8740adf1cae89';
+      document.getElementById('adContainer').appendChild(s);
+    })();
+
+    var activeNet = 'mtn';
+    var tiers = [
       { min: 500,     max: 2500,    mtnW: 330,   airW: 330,   mtnS: 100,  airS: 100,  other: 100,  bank: 1500 },
       { min: 2501,    max: 5000,    mtnW: 440,   airW: 440,   mtnS: 100,  airS: 100,  other: 500,  bank: 1500 },
       { min: 5001,    max: 15000,   mtnW: 700,   airW: 880,   mtnS: 500,  airS: 500,  other: 500,  bank: 1500 },
@@ -216,76 +191,63 @@
       { min: 4000001, max: 5000000, mtnW: 20000, airW: 18000, mtnS: 2000, airS: 2000, other: 2000, bank: 11300 }
     ];
 
-    function fmt(num) {
-      return Math.round(num).toLocaleString('en-US') + ' UGX';
+    function formatUGX(val) {
+      return Math.round(val).toLocaleString('en-US') + ' UGX';
     }
 
-    function setNetwork(net) {
-      currentNetwork = net;
-      document.getElementById('btnMtn').className = 'net-btn' + (net === 'mtn' ? ' active-mtn' : '');
-      document.getElementById('btnAirtel').className = 'net-btn' + (net === 'airtel' ? ' active-airtel' : '');
-      calculate();
+    function selectNet(net) {
+      activeNet = net;
+      document.getElementById('mtnBtn').className = 'net-btn' + (net === 'mtn' ? ' mtn-active' : '');
+      document.getElementById('airtelBtn').className = 'net-btn' + (net === 'airtel' ? ' airtel-active' : '');
+      runCalc();
     }
 
-    function setAmt(val) {
-      document.getElementById('amount').value = val;
-      calculate();
-    }
-
-    function calculate() {
-      const type = document.getElementById('txType').value;
-      const amt = parseFloat(document.getElementById('amount').value) || 0;
+    function runCalc() {
+      var type = document.getElementById('txType').value;
+      var amt = parseFloat(document.getElementById('amountInput').value) || 0;
 
       if (amt < 500 || amt > 5000000) {
-        document.getElementById('outAmt').textContent = fmt(amt);
-        document.getElementById('outFee').textContent = '0 UGX';
-        document.getElementById('outTax').textContent = '0 UGX';
-        document.getElementById('outFeeTax').textContent = '0 UGX';
-        document.getElementById('outTotal').textContent = fmt(amt);
+        document.getElementById('valAmt').textContent = formatUGX(amt);
+        document.getElementById('valFee').textContent = '0 UGX';
+        document.getElementById('valTax').textContent = '0 UGX';
+        document.getElementById('valFeeTax').textContent = '0 UGX';
+        document.getElementById('valTotal').textContent = formatUGX(amt);
         return;
       }
 
-      const band = tariffBands.find(b => amt >= b.min && amt <= b.max);
-      let fee = 0;
-      let tax = 0;
+      var tier = tiers.find(function(t) { return amt >= t.min && amt <= t.max; });
+      var fee = 0;
+      var tax = 0;
 
       if (type === 'withdraw') {
-        fee = currentNetwork === 'mtn' ? band.mtnW : band.airW;
+        fee = activeNet === 'mtn' ? tier.mtnW : tier.airW;
         tax = Math.round(amt * 0.005);
       } else if (type === 'send_same') {
-        fee = currentNetwork === 'mtn' ? band.mtnS : band.airS;
+        fee = activeNet === 'mtn' ? tier.mtnS : tier.airS;
       } else if (type === 'send_other') {
-        fee = band.other;
+        fee = tier.other;
       } else if (type === 'bank') {
-        fee = band.bank;
+        fee = tier.bank;
       }
 
-      const feePlusTax = fee + tax;
-      const totalNeeded = amt + feePlusTax;
+      var feeTax = fee + tax;
+      var total = amt + feeTax;
 
-      document.getElementById('outAmt').textContent = fmt(amt);
-      document.getElementById('outFee').textContent = fmt(fee);
-      document.getElementById('outTax').textContent = fmt(tax);
-      document.getElementById('outFeeTax').textContent = fmt(feePlusTax);
-      document.getElementById('outTotal').textContent = fmt(totalNeeded);
+      document.getElementById('valAmt').textContent = formatUGX(amt);
+      document.getElementById('valFee').textContent = formatUGX(fee);
+      document.getElementById('valTax').textContent = formatUGX(tax);
+      document.getElementById('valFeeTax').textContent = formatUGX(feeTax);
+      document.getElementById('valTotal').textContent = formatUGX(total);
     }
 
-    function shareWhatsApp() {
-      const msg = encodeURIComponent("Check exact MTN MoMo & Airtel Money withdrawal charges + 0.5% tax here: " + window.location.href);
-      window.open("https://whatsapp.com" + msg, "_blank");
+    function shareApp() {
+      var msg = 'Check MTN MoMo & Airtel Money withdrawal charges + 0.5% tax here: ' + window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: 'Uganda Mobile Money Calculator', text: msg, url: window.location.href });
+      } else {
+        window.location.href = 'whatsapp://send?text=' + encodeURIComponent(msg);
+      }
     }
-
-    const tbody = document.getElementById('tariffTableBody');
-    tariffBands.forEach(b => {
-      const tr = document.createElement('tr');
-      const midTax = Math.round(b.max * 0.005);
-      tr.innerHTML = '<td>' + b.min.toLocaleString() + ' – ' + b.max.toLocaleString() + '</td>' +
-                     '<td>' + b.mtnW.toLocaleString() + '</td>' +
-                     '<td>' + b.airW.toLocaleString() + '</td>' +
-                     '<td>Up to ' + midTax.toLocaleString() + '</td>';
-      tbody.appendChild(tr);
-    });
   </script>
 </body>
 </html>
- 
